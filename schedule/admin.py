@@ -1,3 +1,30 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Class, Student, Subject, Teacher
+
+
+@admin.register(Subject)
+class SubjectAdmin(admin.ModelAdmin):
+    list_display = ("name", "description")
+    search_fields = ("name",)
+
+
+@admin.register(Teacher)
+class TeacherAdmin(admin.ModelAdmin):
+    list_display = ("first_name", "last_name", "subject")
+    list_filter = ("subject",)
+    search_fields = ("first_name", "last_name")
+
+
+@admin.register(Class)
+class ClassAdmin(admin.ModelAdmin):
+    list_display = ("name", "year")
+    list_filter = ("year",)
+    search_fields = ("name",)
+
+
+@admin.register(Student)
+class StudentAdmin(admin.ModelAdmin):
+    list_display = ("first_name", "last_name", "school_class")
+    list_filter = ("school_class",)
+    search_fields = ("first_name", "last_name")
