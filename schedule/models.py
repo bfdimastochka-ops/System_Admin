@@ -31,3 +31,35 @@ class Teacher(models.Model):
 
     def __str__(self) -> str:
         return f"{self.first_name} {self.last_name} ({self.subject.name})"
+
+
+class Class(models.Model):
+    name = models.CharField(max_length=50, unique=True, verbose_name="Назва класу")
+    year = models.PositiveSmallIntegerField(verbose_name="Рік навчання")
+
+    class Meta:
+        verbose_name = "Клас"
+        verbose_name_plural = "Класи"
+        ordering = ["year", "name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Student(models.Model):
+    first_name = models.CharField(max_length=100, verbose_name="Ім'я")
+    last_name = models.CharField(max_length=100, verbose_name="Прізвище")
+    school_class = models.ForeignKey(
+        Class,
+        on_delete=models.CASCADE,
+        related_name="students",
+        verbose_name="Клас",
+    )
+
+    class Meta:
+        verbose_name = "Учень"
+        verbose_name_plural = "Учні"
+        ordering = ["last_name", "first_name"]
+
+    def __str__(self) -> str:
+        return f"{self.first_name} {self.last_name} ({self.school_class.name})"
